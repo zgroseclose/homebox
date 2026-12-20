@@ -262,6 +262,11 @@
                 "download": "Download",
                 "open_new_tab": "Open in new tab"
             },
+            "model_viewer": {
+                "bounding_box": "Model size",
+                "load_failed": "This 3D model could not be loaded.",
+                "view_in_ar": "View in AR"
+            },
             "product_import": {
                 "barcode": "Product's barcode",
                 "db_source": "DB source",
@@ -607,6 +612,7 @@
         "manufacturer": "Manufacturer",
         "match_all_tags": "Require All Selected Tags",
         "model_number": "Model Number",
+        "models_3d": "3D Models",
         "name": "Name",
         "negate_tags": "Negate Selected Tags",
         "next_page": "Next Page",
