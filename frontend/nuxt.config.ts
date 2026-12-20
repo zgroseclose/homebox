@@ -12,6 +12,13 @@ export default defineNuxtConfig({
     transpile: ["vue-i18n"],
   },
 
+  vue: {
+    compilerOptions: {
+      // <model-viewer> is a web component (3D model previews), not a Vue component.
+      isCustomElement: tag => tag === "model-viewer",
+    },
+  },
+
   modules: [
     "@nuxtjs/tailwindcss",
     "@pinia/nuxt",

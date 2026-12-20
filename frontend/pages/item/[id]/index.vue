@@ -46,6 +46,8 @@
   import CopyText from "@/components/global/CopyText.vue";
   import DetailsSection from "~/components/global/DetailsSection/DetailsSection.vue";
   import ItemAttachmentsList from "~/components/Item/AttachmentsList.vue";
+  import ItemModel3DViewer from "~/components/Item/Model3DViewer.vue";
+  import { isModelAttachment } from "~~/lib/attachments/model3d";
   import ItemViewSelectable from "~/components/Item/View/Selectable.vue";
 
   const { t } = useI18n();
@@ -161,6 +163,17 @@
         return acc;
       }, [] as Photo[]) || []
     );
+  });
+
+  const models = computed(() => {
+    if (!item.value) {
+      return [];
+    }
+    return item.value.attachments.filter(isModelAttachment).map(attachment => ({
+      id: attachment.id,
+      title: attachment.title,
+      src: api.authURL(`/entities/${item.value!.id}/attachments/${attachment.id}`),
+    }));
   });
 
   const attachments = computed<FilteredAttachments>(() => {
@@ -876,6 +889,13 @@
               <button v-for="(img, i) in photos" :key="i" @click="openImageDialog(img, item.id)">
                 <img class="max-h-[200px] rounded" :src="img.thumbnailSrc" :alt="$t('items.photo')" loading="lazy" />
               </button>
+            </div>
+          </BaseCard>
+
+          <BaseCard v-if="models.length > 0" collapsable>
+            <template #title> {{ $t("items.models_3d") }} </template>
+            <div class="grid gap-6 border-t p-4" :class="{ 'lg:grid-cols-2': models.length > 1 }">
+              <ItemModel3DViewer v-for="model in models" :key="model.id" :src="model.src" :title="model.title" />
             </div>
           </BaseCard>
 
